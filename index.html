@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PurpleList — Biblioteca &amp; Backlog Log</title>
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body>
+  <header class="sticky-top">
+    <nav class="navbar navbar-expand-lg pl-navbar" aria-label="Navegação principal">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">
+          <span class="pl-brand-mark" aria-hidden="true">
+            <i class="bi bi-controller"></i>
+          </span>
+          <span>PurpleList</span>
+        </a>
+
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarPrincipal"
+          aria-controls="navbarPrincipal"
+          aria-expanded="false"
+          aria-label="Alternar menu de navegação"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarPrincipal">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-4 gap-lg-1">
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="index.html">
+                <i class="bi bi-collection-play me-1" aria-hidden="true"></i>Biblioteca
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="cadastro.html">
+                <i class="bi bi-plus-circle me-1" aria-hidden="true"></i>Cadastrar Jogo
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="avaliacoes.html">
+                <i class="bi bi-star-half me-1" aria-hidden="true"></i>Avaliações
+              </a>
+            </li>
+          </ul>
+
+          <div class="d-flex flex-column flex-lg-row align-items-stretch align-items-lg-center gap-2">
+            <div id="navbarSessionSlot" class="d-flex flex-column flex-lg-row align-items-stretch align-items-lg-center gap-2">
+              <a class="btn btn-outline-light btn-sm" href="login.html">
+                <i class="bi bi-person-circle me-1" aria-hidden="true"></i>Entrar
+              </a>
+            </div>
+            <a class="btn btn-primary btn-sm" href="cadastro.html">
+              <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Novo Jogo
+            </a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero & Resumo do Backlog -->
+    <section class="pl-section-space">
+      <div class="container">
+        <div id="apiStatusBanner"></div>
+
+        <div class="pl-hero">
+          <div class="row align-items-center g-4">
+            <div class="col-12 col-lg-8">
+              <span class="pl-hero__eyebrow">
+                <i class="bi bi-sparkles" aria-hidden="true"></i>
+                Backlog Log • Coleção Pessoal
+              </span>
+              <h1 class="pl-heading-hero mb-3">
+                Organize sua jornada gamer em <span class="pl-text-accent">um só lugar</span>.
+              </h1>
+              <p class="pl-lead-fluid mb-0">
+                Acompanhe os títulos que você está jogando, controle horas investidas,
+                registre zeramentos com avaliações pessoais e planeje sua fila de desejos
+                entre PC, PlayStation, Xbox e Switch.
+              </p>
+              <div class="pl-hero__actions">
+                <a href="cadastro.html" class="btn btn-primary">
+                  <i class="bi bi-plus-circle me-2" aria-hidden="true"></i>Adicionar Jogo ao Backlog
+                </a>
+                <a href="avaliacoes.html" class="btn btn-outline-light">
+                  <i class="bi bi-journal-text me-2" aria-hidden="true"></i>Ver Diário de Zeramentos
+                </a>
+              </div>
+            </div>
+
+            <div class="col-12 col-lg-4">
+              <div id="heroFocusPanel" class="pl-panel">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="small pl-text-muted">Foco Atual</span>
+                  <span class="pl-status-badge pl-status-badge--playing">Jogando</span>
+                </div>
+                <div class="pl-thumb-frame mb-3">
+                  <picture>
+                    <source
+                      type="image/webp"
+                      srcset="assets/img/gow-ragnarok-400w.webp 400w, assets/img/gow-ragnarok-800w.webp 800w"
+                      sizes="(max-width: 991.98px) 90vw, 320px"
+                    >
+                    <img
+                      src="assets/img/gow-ragnarok-800w.jpg"
+                      alt="Capa ilustrativa de God of War Ragnarök"
+                      width="800"
+                      height="500"
+                    >
+                  </picture>
+                </div>
+                <h2 class="h6 mb-1">Carregando coleção...</h2>
+                <p class="small pl-text-muted mb-2">Conectando ao JSON Server</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Estatísticas com CSS Grid próprio (.pl-stats-strip) -->
+        <div class="pl-stats-strip mt-4" aria-label="Resumo numérico da coleção">
+          <article class="pl-stat-card">
+            <span class="pl-stat-card__label">Jogos Catalogados</span>
+            <strong id="statTotalJogos" class="pl-stat-card__value">00</strong>
+            <span class="pl-stat-card__hint">4 plataformas suportadas</span>
+          </article>
+          <article class="pl-stat-card">
+            <span class="pl-stat-card__label">Jogando Agora</span>
+            <strong id="statJogando" class="pl-stat-card__value">00</strong>
+            <span class="pl-stat-card__hint">Campanhas em andamento</span>
+          </article>
+          <article class="pl-stat-card">
+            <span class="pl-stat-card__label">Zerados (Concluídos)</span>
+            <strong id="statConcluidos" class="pl-stat-card__value">00</strong>
+            <span id="statMediaNotas" class="pl-stat-card__hint">Calculando média...</span>
+          </article>
+          <article class="pl-stat-card">
+            <span class="pl-stat-card__label">Horas Registradas</span>
+            <strong id="statHorasTotais" class="pl-stat-card__value">0h</strong>
+            <span class="pl-stat-card__hint">Histórico acumulado</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção Em Andamento usando CSS Grid próprio (ID 03) -->
+    <section class="pb-4">
+      <div class="container">
+        <div class="pl-section-header">
+          <div>
+            <h2 class="pl-heading-section mb-1">Em Andamento</h2>
+            <p class="small pl-text-muted mb-0">Acesso rápido aos jogos destacados ou em andamento.</p>
+          </div>
+          <div class="dropdown">
+            <button
+              class="btn btn-outline-light btn-sm dropdown-toggle"
+              type="button"
+              data-bs-toggle="dropdown"
+              aria-expanded="false"
+            >
+              <i class="bi bi-sliders2 me-1" aria-hidden="true"></i>Ordenar por
+            </button>
+            <ul id="ordenacaoMenu" class="dropdown-menu dropdown-menu-end">
+              <li><a class="dropdown-item active" href="#" data-sort="recentes">Mais recentes</a></li>
+              <li><a class="dropdown-item" href="#" data-sort="horas">Mais horas jogadas</a></li>
+              <li><a class="dropdown-item" href="#" data-sort="alfabetica">Ordem alfabética (A–Z)</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div id="emAndamentoGrid" class="pl-custom-grid">
+          <div class="pl-panel">
+            <p class="mb-0 small pl-text-muted">Carregando destaques...</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Biblioteca Completa com Grid do Bootstrap (ID 02) -->
+    <section class="pl-section-space">
+      <div class="container">
+        <div class="pl-section-header">
+          <div>
+            <h2 class="pl-heading-section mb-1">Toda a Biblioteca</h2>
+            <p class="small pl-text-muted mb-0">Listagem dinâmica com filtros persistidos no localStorage.</p>
+          </div>
+          <a href="cadastro.html" class="btn btn-primary btn-sm">
+            <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Cadastrar Título
+          </a>
+        </div>
+
+        <!-- Barra de filtros funcional (ID 13, ID 14, ID 20) -->
+        <div class="pl-filter-bar">
+          <div class="row g-3 align-items-center">
+            <div class="col-12 col-lg-5">
+              <label for="buscaBiblioteca" class="visually-hidden">Buscar jogo na biblioteca</label>
+              <div class="input-group">
+                <span class="input-group-text">
+                  <i class="bi bi-search" aria-hidden="true"></i>
+                </span>
+                <input
+                  id="buscaBiblioteca"
+                  type="search"
+                  class="form-control"
+                  placeholder="Buscar por título ou gênero..."
+                >
+              </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-lg-3">
+              <label for="filtroPlataforma" class="visually-hidden">Filtrar por plataforma</label>
+              <select id="filtroPlataforma" class="form-select">
+                <option value="todas" selected>Todas as plataformas</option>
+                <option value="pc">PC</option>
+                <option value="ps5">PlayStation 5</option>
+                <option value="xbox-series">Xbox Series X/S</option>
+                <option value="switch">Nintendo Switch</option>
+              </select>
+            </div>
+
+            <div class="col-12 col-sm-6 col-lg-4">
+              <ul id="filtroStatusPills" class="nav pl-filter-pills justify-content-lg-end" aria-label="Filtro por status">
+                <li class="nav-item"><a class="nav-link active" href="#" data-status="todos">Todos</a></li>
+                <li class="nav-item"><a class="nav-link" href="#" data-status="Jogando">Jogando</a></li>
+                <li class="nav-item"><a class="nav-link" href="#" data-status="Concluido">Concluído</a></li>
+                <li class="nav-item"><a class="nav-link" href="#" data-status="Backlog">Backlog</a></li>
+                <li class="nav-item"><a class="nav-link" href="#" data-status="Desejos">Desejos</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Grid Bootstrap (container -> row -> col-*) preenchido via GET /jogos (ID 02 e ID 23) -->
+        <div id="bibliotecaGrid" class="row g-4">
+          <div class="col-12">
+            <div class="pl-panel text-center py-4">
+              <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+              <span class="small pl-text-muted">Buscando jogos no JSON Server...</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal JS Dinâmico do Bootstrap: Detalhes, Atualização (PATCH) e Exclusão (DELETE) -->
+  <div class="modal fade" id="modalDetalhesJogo" tabindex="-1" aria-labelledby="modalDetalhesJogoLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title fs-5" id="modalDetalhesJogoLabel">Detalhes do Jogo</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+        <div class="modal-body">
+          <div id="modalFeedback" class="mb-3"></div>
+          <div class="row g-3 align-items-start">
+            <div class="col-12 col-md-5">
+              <div id="modalJogoCover" class="pl-thumb-frame"></div>
+            </div>
+            <div class="col-12 col-md-7">
+              <div id="modalJogoBadges" class="d-flex flex-wrap gap-2 mb-2"></div>
+              <p id="modalJogoMeta" class="small pl-text-muted mb-2"></p>
+              <div id="modalJogoReview" class="mb-3"></div>
+
+              <!-- Atualização rápida via PATCH /jogos/:id (ID 22) -->
+              <form id="formQuickUpdate" class="row g-2 align-items-end pt-2 border-top border-secondary-subtle">
+                <div class="col-12 col-sm-5">
+                  <label for="modalQuickStatus" class="form-label small mb-1">Status</label>
+                  <select id="modalQuickStatus" class="form-select form-select-sm">
+                    <option value="Backlog">Backlog</option>
+                    <option value="Jogando">Jogando</option>
+                    <option value="Concluido">Concluído</option>
+                    <option value="Desejos">Lista de Desejos</option>
+                  </select>
+                </div>
+                <div class="col-12 col-sm-4">
+                  <label for="modalQuickHoras" class="form-label small mb-1">Horas Jogadas</label>
+                  <input id="modalQuickHoras" type="number" min="0" max="9999" class="form-control form-control-sm">
+                </div>
+                <div class="col-12 col-sm-3 d-grid">
+                  <button type="submit" class="btn btn-primary btn-sm">Salvar</button>
+                </div>
+              </form>
+
+              <div id="modalConfirmDeleteBox" class="alert alert-danger mt-3 mb-0 small" style="display: none;">
+                <p class="mb-2">Tem certeza que deseja remover este jogo da sua coleção?</p>
+                <div class="d-flex gap-2">
+                  <button type="button" id="btnConfirmarDelete" class="btn btn-danger btn-sm">Confirmar Exclusão</button>
+                  <button type="button" id="btnCancelarDelete" class="btn btn-outline-light btn-sm">Cancelar</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer justify-content-between flex-wrap gap-2">
+          <button type="button" id="btnPedirConfirmacaoDelete" class="btn btn-outline-danger btn-sm">
+            <i class="bi bi-trash me-1" aria-hidden="true"></i>Remover Jogo
+          </button>
+          <div class="d-flex flex-wrap gap-2">
+            <a id="modalBtnEditarCompleto" href="cadastro.html" class="btn btn-outline-light btn-sm">Editar Completo</a>
+            <a href="avaliacoes.html" class="btn btn-primary btn-sm">Ir para Avaliações</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="pl-footer">
+    <div class="container">
+      <div class="pl-footer__inner">
+        <div>
+          <strong class="text-light">PurpleList</strong> • Backlog Log por Pietro Adamy Denardi
+        </div>
+        <nav class="pl-footer__links" aria-label="Links do rodapé">
+          <a href="index.html">Biblioteca</a>
+          <a href="cadastro.html">Cadastrar Jogo</a>
+          <a href="avaliacoes.html">Avaliações</a>
+          <a href="login.html">Entrar</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/vendor/jquery/jquery.min.js"></script>
+  <script src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="src/js/config.js"></script>
+  <script src="src/js/storage.js"></script>
+  <script src="src/js/api.js"></script>
+  <script src="src/js/ui.js"></script>
+  <script src="src/js/biblioteca.js"></script>
+</body>
+</html>

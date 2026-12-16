@@ -1,0 +1,24 @@
+// ==========================================================================
+// Funções Sass reutilizáveis — PurpleList / Backlog Log (ID 07)
+// ==========================================================================
+@use "sass:math";
+@use "sass:color";
+
+/// Converte um valor numérico em px para rem (base 16px).
+/// Garante uso consistente de unidades relativas (ID 05).
+@function to-rem($pixels, $base: 16) {
+  @if math.is-unitless($pixels) {
+    @return math.div($pixels, $base) * 1rem;
+  }
+  @return math.div($pixels, 1px * $base) * 1rem;
+}
+
+/// Retorna múltiplos da escala base de espaçamento (0.5rem por passo).
+@function space($multiplier: 1) {
+  @return $multiplier * 0.5rem;
+}
+
+/// Gera uma variação translúcida de uma cor do Design System.
+@function alpha-tint($hex-color, $opacity: 0.16) {
+  @return rgba($hex-color, $opacity);
+}

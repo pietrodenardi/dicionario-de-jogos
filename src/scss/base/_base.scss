@@ -1,0 +1,71 @@
+// ==========================================================================
+// Base global & Tipografia responsiva mobile-first (ID 05 & ID 08)
+// ==========================================================================
+
+html {
+  font-size: 100%; // 1rem = 16px padrão acessível
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--pl-bg);
+  background-image:
+    radial-gradient(circle at 12% 0%, alpha-tint($pl-purple-primary, 0.16), transparent 38vw),
+    radial-gradient(circle at 88% 12%, alpha-tint($pl-cyan-accent, 0.08), transparent 32vw);
+  color: var(--pl-text);
+  font-family: var(--pl-font-sans);
+  font-size: clamp(0.9375rem, 0.9rem + 0.25vw, 1rem);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+// Tipografia responsiva com abordagem mobile-first e clamp() (ID 08)
+.pl-heading-hero {
+  font-family: var(--pl-font-display);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  @include fluid-text(1.75rem, 2.2vw, 3rem, 1.12);
+}
+
+.pl-heading-section {
+  font-family: var(--pl-font-display);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  @include fluid-text(1.25rem, 1.1vw, 1.85rem, 1.25);
+}
+
+.pl-lead-fluid {
+  color: var(--pl-text-muted);
+  max-width: 62ch;
+  @include fluid-text(0.95rem, 0.45vw, 1.125rem, 1.6);
+}
+
+.pl-section-space {
+  padding-block: space(4);
+
+  @include respond-min("md") {
+    padding-block: space(6);
+  }
+}
+
+.pl-text-accent {
+  color: var(--pl-primary-soft);
+}
+
+.pl-text-muted {
+  color: var(--pl-text-muted);
+}
+
+// Garante que nenhuma imagem ultrapasse o container em telas pequenas (ID 09)
+img,
+picture,
+svg {
+  max-width: 100%;
+}

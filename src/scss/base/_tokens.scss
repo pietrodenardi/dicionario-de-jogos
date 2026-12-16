@@ -1,0 +1,32 @@
+// ==========================================================================
+// Tokens CSS (:root) do Design System PurpleList (ID 06)
+// ==========================================================================
+
+:root {
+  --pl-bg: #{$pl-bg-canvas};
+  --pl-surface: #{$pl-bg-surface};
+  --pl-surface-elevated: #{$pl-bg-elevated};
+  --pl-input-bg: #{$pl-bg-input};
+
+  --pl-primary: #{$pl-purple-primary};
+  --pl-primary-hover: #{$pl-purple-hover};
+  --pl-primary-soft: #{$pl-purple-soft};
+  --pl-accent: #{$pl-cyan-accent};
+
+  --pl-text: #{$pl-text-primary};
+  --pl-text-muted: #{$pl-text-muted};
+  --pl-border: #{$pl-border-subtle};
+  --pl-border-strong: #{$pl-border-strong};
+
+  --pl-status-playing: #{$pl-status-playing};
+  --pl-status-completed: #{$pl-status-completed};
+  --pl-status-backlog: #{$pl-status-backlog};
+  --pl-status-wishlist: #{$pl-status-wishlist};
+
+  --pl-font-display: #{$pl-font-display};
+  --pl-font-sans: #{$pl-font-sans};
+
+  --pl-radius-sm: #{$pl-radius-sm};
+  --pl-radius-md: #{$pl-radius-md};
+  --pl-radius-lg: #{$pl-radius-lg};
+}

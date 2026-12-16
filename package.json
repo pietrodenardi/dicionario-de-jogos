@@ -7,6 +7,11 @@
     "doc": "docs"
   },
   "scripts": {
+    "build:css": "sass src/scss/main.scss assets/css/main.css --load-path=node_modules --quiet-deps --silence-deprecation=import",
+    "watch:css": "sass --watch src/scss/main.scss:assets/css/main.css --load-path=node_modules --quiet-deps --silence-deprecation=import",
+    "sync:vendor": "node scripts/sync-vendor.js",
+    "build": "npm run build:css && npm run sync:vendor",
+    "api": "json-server --watch db.json --port 3000",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "repository": {
@@ -20,5 +25,15 @@
   "bugs": {
     "url": "https://github.com/pietrodenardi/dicionario-de-jogos/issues"
   },
-  "homepage": "https://github.com/pietrodenardi/dicionario-de-jogos#readme"
+  "homepage": "https://github.com/pietrodenardi/dicionario-de-jogos#readme",
+  "dependencies": {
+    "bootstrap": "5.3.3",
+    "bootstrap-icons": "^1.13.2",
+    "jquery": "^4.1.0",
+    "jquery-mask-plugin": "^1.14.16"
+  },
+  "devDependencies": {
+    "json-server": "^0.17.4",
+    "sass": "^1.108.2"
+  }
 }

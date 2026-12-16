@@ -1,0 +1,27 @@
+// ==========================================================================
+// Entry point SCSS — PurpleList / Backlog Log
+// Compilado para assets/css/main.css via Sass + Bootstrap 5.3.3
+// ==========================================================================
+
+// 1. Funções e variáveis (antes do Bootstrap para sobrescrever tokens)
+@import "abstracts/functions";
+@import "abstracts/variables";
+
+// 2. Framework CSS Bootstrap 5.3.3 (ID 02 & ID 04)
+@import "bootstrap/scss/bootstrap";
+
+// 3. Mixins e tokens CSS do projeto (ID 06 & ID 07)
+@import "abstracts/mixins";
+@import "base/tokens";
+@import "base/base";
+
+// 4. Layouts próprios (ID 03 & ID 05)
+@import "layout/navbar";
+@import "layout/grid";
+@import "layout/footer";
+
+// 5. Componentes do projeto (ID 08 & ID 09)
+@import "components/hero";
+@import "components/game-card";
+@import "components/status-badge";
+@import "components/forms";

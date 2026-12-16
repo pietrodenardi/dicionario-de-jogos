@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PurpleList — Cadastrar Jogo</title>
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body>
+  <header class="sticky-top">
+    <nav class="navbar navbar-expand-lg pl-navbar" aria-label="Navegação principal">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">
+          <span class="pl-brand-mark" aria-hidden="true">
+            <i class="bi bi-controller"></i>
+          </span>
+          <span>PurpleList</span>
+        </a>
+
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarPrincipal"
+          aria-controls="navbarPrincipal"
+          aria-expanded="false"
+          aria-label="Alternar menu de navegação"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarPrincipal">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-4 gap-lg-1">
+            <li class="nav-item">
+              <a class="nav-link" href="index.html">
+                <i class="bi bi-collection-play me-1" aria-hidden="true"></i>Biblioteca
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="cadastro.html">
+                <i class="bi bi-plus-circle me-1" aria-hidden="true"></i>Cadastrar Jogo
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="avaliacoes.html">
+                <i class="bi bi-star-half me-1" aria-hidden="true"></i>Avaliações
+              </a>
+            </li>
+          </ul>
+
+          <div class="d-flex flex-column flex-lg-row align-items-stretch align-items-lg-center gap-2">
+            <div id="navbarSessionSlot" class="d-flex flex-column flex-lg-row align-items-stretch align-items-lg-center gap-2">
+              <a class="btn btn-outline-light btn-sm" href="login.html">
+                <i class="bi bi-person-circle me-1" aria-hidden="true"></i>Entrar
+              </a>
+            </div>
+            <a class="btn btn-primary btn-sm" href="index.html">
+              <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Voltar à Coleção
+            </a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="pl-section-space">
+    <div class="container">
+      <div class="pl-section-header">
+        <div>
+          <span class="pl-hero__eyebrow mb-2">
+            <i class="bi bi-cloud-arrow-down" aria-hidden="true"></i>
+            Catálogo CheapShark API + Registro Manual
+          </span>
+          <h1 id="tituloPaginaCadastro" class="pl-heading-hero mb-1">Cadastrar Novo Jogo</h1>
+          <p class="pl-lead-fluid mb-0">
+            Pesquise o título na CheapShark API para importar nome, miniatura de capa e menor preço encontrado, ou preencha os dados manualmente.
+          </p>
+        </div>
+      </div>
+
+      <div class="row g-4 align-items-start">
+        <!-- Coluna principal: Busca CheapShark real + Formulário validado -->
+        <div class="col-12 col-lg-7">
+          <!-- Bloco de busca real na CheapShark API (ID 24) -->
+          <section class="pl-panel mb-4" aria-labelledby="tituloBuscaPublica">
+            <div class="d-flex justify-content-between align-items-center mb-3 gap-2 flex-wrap">
+              <h2 id="tituloBuscaPublica" class="h5 mb-0">
+                <i class="bi bi-search me-2 pl-text-accent" aria-hidden="true"></i>Buscar na CheapShark API
+              </h2>
+              <button
+                class="btn btn-outline-light btn-sm"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#collapseInfoCheapshark"
+                aria-expanded="false"
+                aria-controls="collapseInfoCheapshark"
+              >
+                <i class="bi bi-info-circle me-1" aria-hidden="true"></i>Como funciona?
+              </button>
+            </div>
+
+            <div class="collapse mb-3" id="collapseInfoCheapshark">
+              <div class="alert alert-secondary mb-0 small" role="note">
+                Esta busca consulta diretamente a API pública <strong>CheapShark</strong> (sem necessidade de chave de API), exibindo nome, capa e menor preço encontrado em dólar. Caso o jogo não seja encontrado ou ocorra falha de rede, você pode preencher todos os campos manualmente abaixo.
+              </div>
+            </div>
+
+            <div class="input-group mb-3">
+              <span class="input-group-text">
+                <i class="bi bi-controller" aria-hidden="true"></i>
+              </span>
+              <input
+                id="buscaPublicaInput"
+                type="search"
+                class="form-control"
+                aria-label="Pesquisar jogo na CheapShark API"
+                placeholder="Ex.: Elden Ring, Cyberpunk, Hollow Knight..."
+              >
+              <button id="btnBuscarApi" class="btn btn-primary" type="button">Buscar</button>
+            </div>
+
+            <div id="apiPublicaFeedback" class="mb-3"></div>
+
+            <div id="apiPublicaResultados" class="d-flex flex-column gap-2">
+              <p class="small pl-text-muted mb-0">
+                Digite o nome do jogo e clique em <strong>Buscar</strong> para consultar a CheapShark API em tempo real.
+              </p>
+            </div>
+          </section>
+
+          <!-- Formulário validado com HTML5 + REGEX + jQuery Mask (ID 11, ID 12, ID 13, ID 21, ID 22) -->
+          <section class="pl-panel" aria-labelledby="tituloFormJogo">
+            <h2 id="tituloFormJogo" class="h5 mb-3">
+              <i class="bi bi-pencil-square me-2 pl-text-accent" aria-hidden="true"></i>Dados do Jogo
+            </h2>
+
+            <div id="cadastroFeedback" class="mb-3"></div>
+
+            <form id="formCadastroJogo" action="#" method="post" class="row g-3" novalidate>
+              <input id="cheapsharkIdJogo" name="cheapsharkId" type="hidden" value="">
+              <input id="precoReferenciaJogo" name="menorPreco" type="hidden" value="">
+
+              <div class="col-12">
+                <label for="tituloJogo" class="form-label">Título do Jogo *</label>
+                <input
+                  id="tituloJogo"
+                  name="titulo"
+                  type="text"
+                  class="form-control"
+                  required
+                  minlength="2"
+                  maxlength="120"
+                  placeholder="Digite o nome do jogo"
+                >
+                <div class="invalid-feedback">Informe o título do jogo (entre 2 e 120 caracteres).</div>
+              </div>
+
+              <div class="col-12 col-md-6">
+                <label for="plataformaJogo" class="form-label">Plataforma *</label>
+                <select id="plataformaJogo" name="plataformaId" class="form-select" required>
+                  <option value="">Selecione a plataforma</option>
+                  <option value="pc">PC (Microsoft / Valve)</option>
+                  <option value="ps5">PlayStation 5 (Sony)</option>
+                  <option value="xbox-series">Xbox Series X/S (Microsoft)</option>
+                  <option value="switch">Nintendo Switch (Nintendo)</option>
+                </select>
+                <div class="invalid-feedback">Selecione a plataforma do jogo.</div>
+              </div>
+
+              <div class="col-12 col-md-6">
+                <label for="generoJogo" class="form-label">Gênero Principal *</label>
+                <input
+                  id="generoJogo"
+                  name="genero"
+                  type="text"
+                  class="form-control"
+                  required
+                  minlength="2"
+                  maxlength="60"
+                  placeholder="Ex.: RPG, Ação / Aventura, Indie"
+                >
+                <div class="invalid-feedback">Informe o gênero principal do jogo.</div>
+              </div>
+
+              <div class="col-12 col-sm-4">
+                <label for="anoJogo" class="form-label">Ano de Lançamento *</label>
+                <input
+                  id="anoJogo"
+                  name="anoLancamento"
+                  type="text"
+                  inputmode="numeric"
+                  class="form-control"
+                  required
+                  maxlength="4"
+                  placeholder="2022"
+                >
+                <div class="invalid-feedback">Informe um ano válido de 4 dígitos (ex.: 2022).</div>
+              </div>
+
+              <div class="col-12 col-sm-4">
+                <label for="horasJogo" class="form-label">Horas Jogadas *</label>
+                <input
+                  id="horasJogo"
+                  name="horasJogadas"
+                  type="text"
+                  inputmode="numeric"
+                  class="form-control"
+                  required
+                  value="0"
+                  placeholder="0"
+                >
+                <div class="invalid-feedback">Informe as horas jogadas (0 a 9999).</div>
+              </div>
+
+              <div class="col-12 col-sm-4">
+                <label for="dataConclusao" class="form-label">Data de Conclusão</label>
+                <input
+                  id="dataConclusao"
+                  name="dataConclusao"
+                  type="text"
+                  inputmode="numeric"
+                  class="form-control"
+                  placeholder="YYYY-MM-DD"
+                >
+                <div class="invalid-feedback">Use o formato YYYY-MM-DD (obrigatória se Concluído).</div>
+              </div>
+
+              <div class="col-12">
+                <label for="capaUrlJogo" class="form-label">URL da Capa (WebP / JPG / PNG) *</label>
+                <input
+                  id="capaUrlJogo"
+                  name="capaUrl"
+                  type="text"
+                  class="form-control"
+                  required
+                  value="assets/img/gow-ragnarok-800w.webp"
+                  placeholder="https://... ou assets/img/gow-ragnarok-800w.webp"
+                >
+                <div class="invalid-feedback">Informe uma URL http(s) válida ou caminho local em assets/img/.</div>
+              </div>
+
+              <div class="col-12">
+                <span class="form-label d-block">Status na Coleção *</span>
+                <div class="d-flex flex-wrap gap-3 pt-1">
+                  <div class="form-check">
+                    <input class="form-check-input" type="radio" name="status" id="statusBacklog" value="Backlog">
+                    <label class="form-check-label" for="statusBacklog">Backlog (Na Fila)</label>
+                  </div>
+                  <div class="form-check">
+                    <input class="form-check-input" type="radio" name="status" id="statusJogando" value="Jogando" checked>
+                    <label class="form-check-label" for="statusJogando">Jogando</label>
+                  </div>
+                  <div class="form-check">
+                    <input class="form-check-input" type="radio" name="status" id="statusConcluido" value="Concluido">
+                    <label class="form-check-label" for="statusConcluido">Concluído</label>
+                  </div>
+                  <div class="form-check">
+                    <input class="form-check-input" type="radio" name="status" id="statusDesejos" value="Desejos">
+                    <label class="form-check-label" for="statusDesejos">Lista de Desejos</label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-12">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="destaquePerfil" checked>
+                  <label class="form-check-label small pl-text-muted" for="destaquePerfil">
+                    Exibir este título na seção "Em Andamento" da página inicial
+                  </label>
+                </div>
+              </div>
+
+              <div class="col-12 d-flex flex-wrap gap-2 pt-2">
+                <button id="btnSalvarJogo" type="submit" class="btn btn-primary">
+                  <i class="bi bi-check2-circle me-1" aria-hidden="true"></i>Salvar na Biblioteca
+                </button>
+                <button type="reset" class="btn btn-outline-light">Limpar Campos</button>
+              </div>
+            </form>
+          </section>
+        </div>
+
+        <!-- Coluna lateral: Pré-visualização dinâmica do Card -->
+        <aside class="col-12 col-lg-5 pl-sticky-aside" aria-label="Pré-visualização do card">
+          <div class="pl-panel">
+            <h2 class="h5 mb-3">Pré-visualização do Card</h2>
+            <article class="pl-game-card">
+              <div class="pl-game-card__media">
+                <div id="previewMediaContainer" class="w-100 h-100">
+                  <picture>
+                    <source
+                      type="image/webp"
+                      srcset="assets/img/gow-ragnarok-400w.webp 400w, assets/img/gow-ragnarok-800w.webp 800w"
+                      sizes="(max-width: 991.98px) 90vw, 420px"
+                    >
+                    <img
+                      src="assets/img/gow-ragnarok-800w.jpg"
+                      alt="Pré-visualização da capa"
+                      width="800"
+                      height="500"
+                    >
+                  </picture>
+                </div>
+                <div class="pl-game-card__overlay-top">
+                  <span id="previewPlatformBadge" class="pl-platform-pill">
+                    <i class="bi bi-playstation" aria-hidden="true"></i>PS5
+                  </span>
+                  <span id="previewStatusBadge" class="pl-status-badge pl-status-badge--playing">Jogando</span>
+                </div>
+              </div>
+              <div class="pl-game-card__body">
+                <h3 id="previewTitulo" class="pl-game-card__title">Título do Jogo</h3>
+                <p id="previewGeneroAno" class="pl-game-card__genre">Gênero • 2026</p>
+                <div class="pl-game-card__meta">
+                  <span id="previewHoras"><i class="bi bi-clock me-1" aria-hidden="true"></i>0h jogadas</span>
+                  <span id="previewExternalInfo" class="small pl-text-accent">Cadastro manual</span>
+                </div>
+              </div>
+            </article>
+            <p class="small pl-text-muted mt-3 mb-0">
+              O preview atualiza automaticamente conforme você preenche o formulário ou importa dados da CheapShark API.
+            </p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="pl-footer">
+    <div class="container">
+      <div class="pl-footer__inner">
+        <div>
+          <strong class="text-light">PurpleList</strong> • Backlog Log por Pietro Adamy Denardi
+        </div>
+        <nav class="pl-footer__links" aria-label="Links do rodapé">
+          <a href="index.html">Biblioteca</a>
+          <a href="cadastro.html">Cadastrar Jogo</a>
+          <a href="avaliacoes.html">Avaliações</a>
+          <a href="login.html">Entrar</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/vendor/jquery/jquery.min.js"></script>
+  <script src="assets/vendor/jquery-mask-plugin/jquery.mask.min.js"></script>
+  <script src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="src/js/config.js"></script>
+  <script src="src/js/storage.js"></script>
+  <script src="src/js/validation.js"></script>
+  <script src="src/js/api.js"></script>
+  <script src="src/js/publicApi.js"></script>
+  <script src="src/js/ui.js"></script>
+  <script src="src/js/cadastro.js"></script>
+</body>
+</html>

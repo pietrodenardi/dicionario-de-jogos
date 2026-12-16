@@ -1,0 +1,65 @@
+// ==========================================================================
+// Mixins Sass reutilizáveis — PurpleList / Backlog Log (ID 07)
+// ==========================================================================
+@use "sass:map";
+@use "sass:string";
+
+/// Media query mobile-first com min-width usando o mapa de breakpoints.
+@mixin respond-min($bp) {
+  $size: map.get($pl-breakpoints, $bp);
+  @if $size {
+    @media (min-width: $size) {
+      @content;
+    }
+  }
+}
+
+/// Tipografia fluida com clamp() usando unidades relativas (ID 08).
+@mixin fluid-text($min-rem, $vw-rate, $max-rem, $line-height: 1.2) {
+  font-size: clamp(#{$min-rem}, #{$min-rem} + #{$vw-rate}, #{$max-rem});
+  line-height: $line-height;
+}
+
+/// Superfície padrão de cartão do Design System (ID 06).
+@mixin surface-card($padding: space(3), $radius: $pl-radius-md) {
+  background-color: var(--pl-surface);
+  border: to-rem(1) solid var(--pl-border);
+  border-radius: $radius;
+  padding: $padding;
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+
+  &:hover {
+    border-color: var(--pl-border-strong);
+    box-shadow: 0 to-rem(14) to-rem(32) alpha-tint(#000000, 0.35);
+  }
+}
+
+/// Container de imagem responsiva com proporção fixa e object-fit (ID 09).
+@mixin cover-frame($ratio: string.unquote("16 / 10")) {
+  position: relative;
+  width: 100%;
+  aspect-ratio: $ratio;
+  overflow: hidden;
+  background-color: var(--pl-surface-elevated);
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    transition: transform 0.35s ease;
+  }
+}
+
+/// Layout flexível próprio mobile-first: empilha no celular e alinha no desktop (ID 03).
+@mixin flex-stack($gap: space(2), $desktop-bp: "md") {
+  display: flex;
+  flex-direction: column;
+  gap: $gap;
+
+  @include respond-min($desktop-bp) {
+    flex-direction: row;
+    align-items: center;
+  }
+}

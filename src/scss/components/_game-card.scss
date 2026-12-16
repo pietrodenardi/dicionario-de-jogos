@@ -1,0 +1,86 @@
+// ==========================================================================
+// Card de Jogo & Imagens Responsivas com object-fit (ID 06 & ID 09)
+// ==========================================================================
+
+.pl-game-card {
+  @include surface-card(0, $pl-radius-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+
+  &:hover .pl-game-card__media img {
+    transform: scale(1.04);
+  }
+
+  &__media {
+    @include cover-frame;
+    border-bottom: to-rem(1) solid var(--pl-border);
+  }
+
+  &__overlay-top {
+    position: absolute;
+    inset-block-start: space(1.5);
+    inset-inline: space(1.5);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: space(1);
+    pointer-events: none;
+  }
+
+  &__body {
+    padding: space(2.5);
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    gap: space(1.5);
+  }
+
+  &__title {
+    font-family: var(--pl-font-display);
+    font-weight: 700;
+    font-size: 1.12rem;
+    line-height: 1.3;
+    margin: 0;
+  }
+
+  &__genre {
+    font-size: 0.85rem;
+    color: var(--pl-text-muted);
+    margin: 0;
+  }
+
+  &__meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: space(1);
+    padding-top: space(1.5);
+    margin-top: auto;
+    border-top: to-rem(1) solid var(--pl-border);
+    font-size: 0.85rem;
+    color: var(--pl-text-muted);
+  }
+}
+
+.pl-thumb-frame {
+  @include cover-frame;
+  border-radius: var(--pl-radius-sm);
+  border: to-rem(1) solid var(--pl-border);
+}
+
+.pl-platform-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: space(0.75);
+  padding: space(0.5) space(1.25);
+  border-radius: $pl-radius-pill;
+  background-color: alpha-tint($pl-bg-canvas, 0.82);
+  backdrop-filter: blur(to-rem(8));
+  border: to-rem(1) solid var(--pl-border);
+  color: var(--pl-text);
+  font-size: 0.75rem;
+  font-weight: 600;
+}

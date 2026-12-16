@@ -1,0 +1,47 @@
+// ==========================================================================
+// Badges Semânticos de Status do Backlog (ID 06)
+// ==========================================================================
+
+.pl-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: space(0.75);
+  padding: space(0.5) space(1.35);
+  border-radius: $pl-radius-pill;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  backdrop-filter: blur(to-rem(8));
+
+  &--playing {
+    background-color: alpha-tint($pl-status-playing, 0.18);
+    border: to-rem(1) solid alpha-tint($pl-status-playing, 0.45);
+    color: #67e8f9;
+  }
+
+  &--completed {
+    background-color: alpha-tint($pl-status-completed, 0.18);
+    border: to-rem(1) solid alpha-tint($pl-status-completed, 0.45);
+    color: #6ee7b7;
+  }
+
+  &--backlog {
+    background-color: alpha-tint($pl-status-backlog, 0.18);
+    border: to-rem(1) solid alpha-tint($pl-status-backlog, 0.45);
+    color: #fcd34d;
+  }
+
+  &--wishlist {
+    background-color: alpha-tint($pl-status-wishlist, 0.18);
+    border: to-rem(1) solid alpha-tint($pl-status-wishlist, 0.45);
+    color: #f9a8d4;
+  }
+}
+
+.pl-rating-stars {
+  color: #fbbf24;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  font-size: 0.95rem;
+}

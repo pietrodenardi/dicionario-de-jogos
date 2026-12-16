@@ -1,0 +1,61 @@
+// ==========================================================================
+// Componente Hero & Cards de Estatísticas (ID 05 & ID 06)
+// ==========================================================================
+
+.pl-hero {
+  @include surface-card(space(3.5), $pl-radius-lg);
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(135deg, alpha-tint($pl-purple-primary, 0.2), alpha-tint($pl-bg-surface, 0.96) 58%),
+    var(--pl-surface);
+
+  @include respond-min("md") {
+    padding: space(5);
+  }
+
+  &__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: space(1);
+    padding: space(0.75) space(1.75);
+    border-radius: $pl-radius-pill;
+    background-color: alpha-tint($pl-purple-primary, 0.18);
+    border: to-rem(1) solid alpha-tint($pl-purple-soft, 0.32);
+    color: var(--pl-primary-soft);
+    font-size: 0.82rem;
+    font-weight: 600;
+    margin-bottom: space(2);
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: space(1.5);
+    margin-top: space(3);
+  }
+}
+
+.pl-stat-card {
+  @include surface-card(space(2.5), $pl-radius-md);
+  display: flex;
+  flex-direction: column;
+  gap: space(0.75);
+
+  &__label {
+    font-size: 0.82rem;
+    color: var(--pl-text-muted);
+    font-weight: 500;
+  }
+
+  &__value {
+    font-family: var(--pl-font-display);
+    font-weight: 700;
+    @include fluid-text(1.4rem, 1vw, 2rem, 1.1);
+  }
+
+  &__hint {
+    font-size: 0.78rem;
+    color: var(--pl-primary-soft);
+  }
+}

@@ -1,0 +1,88 @@
+// ==========================================================================
+// Variáveis do Design System & Overrides do Bootstrap 5.3.3 (ID 06 & ID 07)
+// ==========================================================================
+
+// Paleta PurpleList (Dark Mode Gamer)
+$pl-bg-canvas: #0d0b14;
+$pl-bg-surface: #161224;
+$pl-bg-elevated: #1f1a33;
+$pl-bg-input: #120e1e;
+
+$pl-purple-primary: #8b5cf6;
+$pl-purple-hover: #7c3aed;
+$pl-purple-soft: #a78bfa;
+$pl-cyan-accent: #22d3ee;
+
+$pl-text-primary: #f4f2f8;
+$pl-text-muted: #a69ec0;
+$pl-border-subtle: rgba(167, 139, 250, 0.18);
+$pl-border-strong: rgba(167, 139, 250, 0.36);
+
+// Cores semânticas de status (docs/architecture.md)
+$pl-status-playing: #22d3ee;
+$pl-status-completed: #10b981;
+$pl-status-backlog: #f59e0b;
+$pl-status-wishlist: #ec4899;
+
+// Tipografia
+$pl-font-display: "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+$pl-font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+// Breakpoints mobile-first alinhados ao Bootstrap 5
+$pl-breakpoints: (
+  "sm": 36rem,
+  "md": 48rem,
+  "lg": 62rem,
+  "xl": 75rem
+);
+
+// Raios de borda em rem (ID 05)
+$pl-radius-sm: to-rem(8);
+$pl-radius-md: to-rem(14);
+$pl-radius-lg: to-rem(20);
+$pl-radius-pill: 999rem;
+
+// --------------------------------------------------------------------------
+// Overrides de variáveis do Bootstrap 5.3.3 (antes do @import do Bootstrap)
+// --------------------------------------------------------------------------
+$primary: $pl-purple-primary;
+$secondary: #2c2547;
+$success: $pl-status-completed;
+$info: $pl-cyan-accent;
+$warning: $pl-status-backlog;
+$danger: #ef4444;
+$light: #f4f2f8;
+$dark: $pl-bg-surface;
+
+$body-bg: $pl-bg-canvas;
+$body-color: $pl-text-primary;
+$body-bg-dark: $pl-bg-canvas;
+$body-color-dark: $pl-text-primary;
+$body-secondary-color-dark: $pl-text-muted;
+
+$font-family-sans-serif: $pl-font-sans;
+$headings-font-family: $pl-font-display;
+$headings-font-weight: 700;
+
+$border-radius: $pl-radius-sm;
+$border-radius-lg: $pl-radius-md;
+$border-radius-xl: $pl-radius-lg;
+
+$card-bg: $pl-bg-surface;
+$card-border-color: $pl-border-subtle;
+$card-border-radius: $pl-radius-md;
+
+$input-bg: $pl-bg-input;
+$input-border-color: $pl-border-subtle;
+$input-color: $pl-text-primary;
+$input-focus-border-color: $pl-purple-soft;
+$input-placeholder-color: #7b7396;
+
+$modal-content-bg: $pl-bg-surface;
+$modal-content-border-color: $pl-border-strong;
+$modal-header-border-color: $pl-border-subtle;
+$modal-footer-border-color: $pl-border-subtle;
+
+$navbar-dark-color: $pl-text-muted;
+$navbar-dark-hover-color: $pl-text-primary;
+$navbar-dark-active-color: $pl-text-primary;

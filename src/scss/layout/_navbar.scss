@@ -1,0 +1,53 @@
+// ==========================================================================
+// Navbar responsiva — PurpleList (ID 04 & ID 06)
+// ==========================================================================
+
+.pl-navbar {
+  background-color: alpha-tint($pl-bg-canvas, 0.88);
+  backdrop-filter: blur(to-rem(14));
+  border-bottom: to-rem(1) solid var(--pl-border);
+  padding-block: space(1.5);
+
+  .navbar-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: space(1.5);
+    font-family: var(--pl-font-display);
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: var(--pl-text);
+    letter-spacing: -0.02em;
+  }
+
+  .pl-brand-mark {
+    width: to-rem(36);
+    height: to-rem(36);
+    border-radius: to-rem(10);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--pl-primary), var(--pl-accent));
+    color: #ffffff;
+    font-size: 1.1rem;
+    box-shadow: 0 0 to-rem(18) alpha-tint($pl-purple-primary, 0.45);
+  }
+
+  .nav-link {
+    color: var(--pl-text-muted);
+    font-weight: 500;
+    padding: space(1) space(1.75);
+    border-radius: var(--pl-radius-sm);
+    transition: color 0.18s ease, background-color 0.18s ease;
+
+    &:hover,
+    &:focus-visible {
+      color: var(--pl-text);
+      background-color: alpha-tint($pl-purple-primary, 0.12);
+    }
+
+    &.active {
+      color: var(--pl-text);
+      background-color: alpha-tint($pl-purple-primary, 0.22);
+    }
+  }
+}

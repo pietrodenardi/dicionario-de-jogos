@@ -1,0 +1,108 @@
+// ==========================================================================
+// Formulários, Filtros e Painéis de Busca Visual (ID 04 & ID 06)
+// ==========================================================================
+
+.pl-panel {
+  @include surface-card(space(3), $pl-radius-md);
+
+  @include respond-min("md") {
+    padding: space(4);
+  }
+}
+
+.pl-filter-bar {
+  @include surface-card(space(2.5), $pl-radius-md);
+  margin-bottom: space(4);
+}
+
+.pl-filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: space(1);
+
+  .nav-link {
+    border-radius: $pl-radius-pill;
+    padding: space(0.9) space(1.8);
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--pl-text-muted);
+    background-color: var(--pl-surface-elevated);
+    border: to-rem(1) solid var(--pl-border);
+
+    &:hover {
+      color: var(--pl-text);
+      border-color: var(--pl-border-strong);
+    }
+
+    &.active {
+      background-color: var(--pl-primary);
+      border-color: var(--pl-primary);
+      color: #ffffff;
+    }
+  }
+}
+
+.pl-rawg-suggestion {
+  @include surface-card(space(1.75), $pl-radius-sm);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: space(1.5);
+
+  @include respond-min("sm") {
+    flex-wrap: nowrap;
+    gap: space(2);
+  }
+
+  &__thumb {
+    @include cover-frame;
+    width: to-rem(72);
+    flex: 0 0 to-rem(72);
+    border-radius: to-rem(6);
+  }
+}
+
+.form-select {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.pl-sticky-aside {
+  @include respond-min("lg") {
+    position: sticky;
+    top: 5.5rem;
+  }
+}
+
+.pl-auth-showcase {
+  @include surface-card(space(4), $pl-radius-lg);
+  background:
+    linear-gradient(150deg, alpha-tint($pl-purple-primary, 0.24), alpha-tint($pl-bg-surface, 0.96) 65%),
+    var(--pl-surface);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: space(3);
+}
+
+.pl-feature-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: space(1.75);
+
+  li {
+    display: flex;
+    align-items: flex-start;
+    gap: space(1.5);
+    color: var(--pl-text-muted);
+
+    i {
+      color: var(--pl-accent);
+      font-size: 1.1rem;
+      margin-top: 0.1rem;
+    }
+  }
+}

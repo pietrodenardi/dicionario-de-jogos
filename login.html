@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PurpleList — Entrar na Conta</title>
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body>
+  <header class="sticky-top">
+    <nav class="navbar navbar-expand-lg pl-navbar" aria-label="Navegação principal">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">
+          <span class="pl-brand-mark" aria-hidden="true">
+            <i class="bi bi-controller"></i>
+          </span>
+          <span>PurpleList</span>
+        </a>
+
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarPrincipal"
+          aria-controls="navbarPrincipal"
+          aria-expanded="false"
+          aria-label="Alternar menu de navegação"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarPrincipal">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-4 gap-lg-1">
+            <li class="nav-item">
+              <a class="nav-link" href="index.html">
+                <i class="bi bi-collection-play me-1" aria-hidden="true"></i>Biblioteca
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="cadastro.html">
+                <i class="bi bi-plus-circle me-1" aria-hidden="true"></i>Cadastrar Jogo
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="avaliacoes.html">
+                <i class="bi bi-star-half me-1" aria-hidden="true"></i>Avaliações
+              </a>
+            </li>
+          </ul>
+
+          <div id="navbarSessionSlot" class="d-flex flex-column flex-lg-row align-items-stretch align-items-lg-center gap-2">
+            <a class="btn btn-primary btn-sm active" aria-current="page" href="login.html">
+              <i class="bi bi-person-circle me-1" aria-hidden="true"></i>Entrar
+            </a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="pl-auth-shell">
+    <div class="container">
+      <div class="pl-auth-grid">
+        <!-- Painel visual lateral (CSS Grid próprio) -->
+        <section class="pl-auth-showcase" aria-labelledby="tituloAuthShowcase">
+          <div>
+            <span class="pl-hero__eyebrow mb-3">
+              <i class="bi bi-shield-lock" aria-hidden="true"></i>
+              Área do Collector
+            </span>
+            <h1 id="tituloAuthShowcase" class="pl-heading-hero mb-3">
+              Sua biblioteca gamer <span class="pl-text-accent">sempre sincronizada</span>.
+            </h1>
+            <p class="pl-lead-fluid mb-4">
+              Entre no PurpleList para acompanhar sua fila de jogos, atualizar horas investidas e registrar suas análises pessoais.
+            </p>
+
+            <ul class="pl-feature-list">
+              <li>
+                <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
+                <span>Controle de status: Jogando, Concluído, Backlog e Lista de Desejos.</span>
+              </li>
+              <li>
+                <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
+                <span>Organização unificada para PC, PlayStation 5, Xbox Series X/S e Nintendo Switch.</span>
+              </li>
+              <li>
+                <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
+                <span>Diário pessoal de notas e reviews para cada campanha finalizada.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="pl-thumb-frame">
+            <picture>
+              <source
+                type="image/webp"
+                srcset="assets/img/cyberpunk-2077-400w.webp 400w, assets/img/cyberpunk-2077-800w.webp 800w"
+                sizes="(max-width: 991.98px) 90vw, 520px"
+              >
+              <img
+                src="assets/img/cyberpunk-2077-800w.jpg"
+                alt="Ilustração temática de RPG futurista do PurpleList"
+                width="800"
+                height="500"
+                loading="lazy"
+              >
+            </picture>
+          </div>
+        </section>
+
+        <!-- Card de Login / Cadastro com Tabs JS nativas + Validação + Web Storage -->
+        <section class="pl-panel d-flex flex-column justify-content-center" aria-label="Acesso à conta">
+          <div id="sessaoAtivaBanner"></div>
+          <div id="authFeedback" class="mb-3"></div>
+
+          <ul class="nav nav-pills nav-fill mb-4 pl-filter-pills" id="authTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+              <button
+                class="nav-link active w-100"
+                id="tab-login-btn"
+                data-bs-toggle="tab"
+                data-bs-target="#tab-login"
+                type="button"
+                role="tab"
+                aria-controls="tab-login"
+                aria-selected="true"
+              >
+                Entrar
+              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button
+                class="nav-link w-100"
+                id="tab-cadastro-btn"
+                data-bs-toggle="tab"
+                data-bs-target="#tab-cadastro"
+                type="button"
+                role="tab"
+                aria-controls="tab-cadastro"
+                aria-selected="false"
+              >
+                Criar Conta
+              </button>
+            </li>
+          </ul>
+
+          <div class="tab-content" id="authTabsContent">
+            <!-- Aba Entrar -->
+            <div class="tab-pane fade show active" id="tab-login" role="tabpanel" aria-labelledby="tab-login-btn">
+              <h2 class="h4 mb-1">Bem-vindo de volta</h2>
+              <p class="small pl-text-muted mb-4">Informe suas credenciais de jogador para salvar sua sessão local.</p>
+
+              <form id="formLogin" action="index.html" method="get" class="row g-3" novalidate>
+                <div class="col-12">
+                  <label for="loginEmail" class="form-label">E-mail *</label>
+                  <div class="input-group has-validation">
+                    <span class="input-group-text"><i class="bi bi-envelope" aria-hidden="true"></i></span>
+                    <input
+                      id="loginEmail"
+                      name="email"
+                      type="email"
+                      class="form-control"
+                      required
+                      placeholder="jogador@purplelist.dev"
+                    >
+                    <div class="invalid-feedback">Informe um e-mail válido.</div>
+                  </div>
+                </div>
+
+                <div class="col-12">
+                  <label for="loginSenha" class="form-label">Senha *</label>
+                  <div class="input-group has-validation">
+                    <span class="input-group-text"><i class="bi bi-key" aria-hidden="true"></i></span>
+                    <input
+                      id="loginSenha"
+                      name="senha"
+                      type="password"
+                      class="form-control"
+                      required
+                      minlength="8"
+                      placeholder="Mínimo 8 caracteres (letras e números)"
+                    >
+                    <div class="invalid-feedback">A senha deve ter ao menos 8 caracteres com letras e números.</div>
+                  </div>
+                </div>
+
+                <div class="col-12 d-flex justify-content-between align-items-center flex-wrap gap-2">
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="lembrarSessao" checked>
+                    <label class="form-check-label small pl-text-muted" for="lembrarSessao">
+                      Lembrar meu e-mail neste navegador
+                    </label>
+                  </div>
+                </div>
+
+                <div class="col-12 d-grid mt-2">
+                  <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-box-arrow-in-right me-1" aria-hidden="true"></i>Acessar Minha Coleção
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <!-- Aba Criar Conta -->
+            <div class="tab-pane fade" id="tab-cadastro" role="tabpanel" aria-labelledby="tab-cadastro-btn">
+              <h2 class="h4 mb-1">Criar Perfil de Collector</h2>
+              <p class="small pl-text-muted mb-4">Monte sua conta para catalogar jogos e escrever reviews.</p>
+
+              <form id="formCadastroUsuario" action="index.html" method="get" class="row g-3" novalidate>
+                <div class="col-12">
+                  <label for="cadastroNome" class="form-label">Nickname / Nome *</label>
+                  <input
+                    id="cadastroNome"
+                    name="nome"
+                    type="text"
+                    class="form-control"
+                    required
+                    minlength="3"
+                    maxlength="24"
+                    placeholder="Ex.: PietroPlayer"
+                  >
+                  <div class="invalid-feedback">Use de 3 a 24 caracteres (letras, números, _ ou -).</div>
+                </div>
+
+                <div class="col-12">
+                  <label for="cadastroEmail" class="form-label">E-mail *</label>
+                  <input
+                    id="cadastroEmail"
+                    name="email"
+                    type="email"
+                    class="form-control"
+                    required
+                    placeholder="jogador@purplelist.dev"
+                  >
+                  <div class="invalid-feedback">Informe um e-mail válido.</div>
+                </div>
+
+                <div class="col-12 col-sm-6">
+                  <label for="cadastroSenha" class="form-label">Senha *</label>
+                  <input
+                    id="cadastroSenha"
+                    name="senha"
+                    type="password"
+                    class="form-control"
+                    required
+                    minlength="8"
+                    placeholder="Mín. 8 chars (letra + número)"
+                  >
+                  <div class="invalid-feedback">Mínimo 8 caracteres com letras e números.</div>
+                </div>
+
+                <div class="col-12 col-sm-6">
+                  <label for="plataformaFavorita" class="form-label">Plataforma Principal *</label>
+                  <select id="plataformaFavorita" name="plataforma" class="form-select" required>
+                    <option value="pc">PC</option>
+                    <option value="ps5" selected>PlayStation 5</option>
+                    <option value="xbox-series">Xbox Series X/S</option>
+                    <option value="switch">Nintendo Switch</option>
+                  </select>
+                  <div class="invalid-feedback">Selecione uma plataforma.</div>
+                </div>
+
+                <div class="col-12 d-grid mt-2">
+                  <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-person-plus me-1" aria-hidden="true"></i>Cadastrar e Explorar
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <p class="small pl-text-muted text-center mt-4 mb-0">
+            Sessão salva em <code>sessionStorage</code> e preferências em <code>localStorage</code>.
+          </p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="pl-footer">
+    <div class="container">
+      <div class="pl-footer__inner">
+        <div>
+          <strong class="text-light">PurpleList</strong> • Backlog Log por Pietro Adamy Denardi
+        </div>
+        <nav class="pl-footer__links" aria-label="Links do rodapé">
+          <a href="index.html">Biblioteca</a>
+          <a href="cadastro.html">Cadastrar Jogo</a>
+          <a href="avaliacoes.html">Avaliações</a>
+          <a href="login.html">Entrar</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/vendor/jquery/jquery.min.js"></script>
+  <script src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="src/js/config.js"></script>
+  <script src="src/js/storage.js"></script>
+  <script src="src/js/validation.js"></script>
+  <script src="src/js/ui.js"></script>
+  <script src="src/js/login.js"></script>
+</body>
+</html>

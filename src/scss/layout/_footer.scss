@@ -1,0 +1,33 @@
+// ==========================================================================
+// Rodapé global — PurpleList
+// ==========================================================================
+
+.pl-footer {
+  margin-top: space(6);
+  padding-block: space(4);
+  border-top: to-rem(1) solid var(--pl-border);
+  background-color: alpha-tint($pl-bg-surface, 0.72);
+  color: var(--pl-text-muted);
+  font-size: 0.9rem;
+
+  &__inner {
+    @include flex-stack(space(2), "md");
+    justify-content: space-between;
+  }
+
+  &__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: space(2.5);
+
+    a {
+      color: var(--pl-text-muted);
+      text-decoration: none;
+      transition: color 0.18s ease;
+
+      &:hover {
+        color: var(--pl-primary-soft);
+      }
+    }
+  }
+}

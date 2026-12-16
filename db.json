@@ -1,0 +1,50 @@
+{
+  "jogos": [
+    {
+      "cheapsharkId": "236717",
+      "menorPreco": "US$ 52.69",
+      "titulo": "ELDEN RING",
+      "capaUrl": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1245620/capsule_231x87.jpg?t=1790290043",
+      "plataformaId": "ps5",
+      "genero": "rpg",
+      "anoLancamento": 2021,
+      "horasJogadas": 510,
+      "status": "Concluido",
+      "dataConclusao": "2023-01-25",
+      "destaque": true,
+      "id": "U6sz5Zb"
+    }
+  ],
+  "avaliacoes": [
+    {
+      "jogoId": "U6sz5Zb",
+      "nota": 5,
+      "reviewTexto": "muito bom, eu gostei",
+      "dataCriacao": "2026-12-16",
+      "recomenda": true,
+      "id": 1
+    }
+  ],
+  "plataformas": [
+    {
+      "id": "pc",
+      "nome": "PC",
+      "fabricante": "Microsoft / Valve"
+    },
+    {
+      "id": "ps5",
+      "nome": "PlayStation 5",
+      "fabricante": "Sony"
+    },
+    {
+      "id": "xbox-series",
+      "nome": "Xbox Series X/S",
+      "fabricante": "Microsoft"
+    },
+    {
+      "id": "switch",
+      "nome": "Nintendo Switch",
+      "fabricante": "Nintendo"
+    }
+  ]
+}
