@@ -169,11 +169,11 @@ Esta é uma representação inicial da estrutura do banco de dados simulado que 
 
 ### API Pública Externa
 
-- **Serviço:** RAWG Video Games Database API
-- **Versionamento:** v1
-- **Formato utilizado:** JSON
-- **Endpoint Principal:** `https://api.rawg.io/api/games?key={api_key}&search={nome_do_jogo}`
-- **Método HTTP:** GET
+* **Serviço:** CheapShark API
+* **Versionamento:** 1.0
+* **Formato utilizado:** JSON
+* **Endpoint Principal:** `https://www.cheapshark.com/api/1.0/games?title={nome_do_jogo}&limit=6`
+* **Método HTTP:** GET
 
 Campos Consumidos na Aplicação:
 
