@@ -175,15 +175,20 @@ Esta é uma representação inicial da estrutura do banco de dados simulado que 
 * **Endpoint Principal:** `https://www.cheapshark.com/api/1.0/games?title={nome_do_jogo}&limit=6`
 * **Método HTTP:** GET
 
-Campos Consumidos na Aplicação:
+**Campos Consumidos na Aplicação:**
 
-- `id`: Mapeado como `rawgId` para identificação única do título na base externa.
-- `name`: Título oficial do jogo.
-- `background_image`: URL da capa de alta resolução utilizada na renderização dos cards.
-- `released`: Ano de lançamento extraído para o cadastro.
-- `genres`: Mapeamento do gênero principal.
+* **`gameID`**: Mapeado como `cheapsharkId` para identificação única do título na base externa (e salvo no `db.json` ao cadastrar/editar).
+* **`steamAppID`**: Identificador do jogo na Steam exibido na lista de sugestões quando disponível.
+* **`external`**: Mapeado como `titulo` (nome oficial retornado pela API) e preenchido no campo de título do formulário.
+* **`thumb`**: Mapeado como `capaUrl` para exibir a miniatura nos resultados da busca e preencher a capa do jogo (com fallback para `assets/img/gow-ragnarok-800w.webp` caso venha vazio).
+* **`cheapest`**: Mapeado como `menorPreco` e formatado em dólar (ex.: `US$ 52.69`, ou `"Indisponível"` caso não seja numérico), exibido nos resultados e salvo no cadastro.
 
-#### Tratamento de Exceções e Erros da API:
-- **Chave de API inválida/ausente (`401 Unauthorized`):** O sistema deve alternar automaticamente para o modo de preenchimento 100% manual.
-- **Busca sem resultados (`results: []`):** Exibição de aviso informando que o jogo não foi encontrado na base externa, liberando os campos do formulário para digitação livre.
-- **Erro de Conexão/Rede:** Exibição de notificação discreta (Toast) informando a indisponibilidade momentânea do serviço sem travar o fluxo da aplicação.
+*(Observação: o endpoint `/api/1.0/games` da CheapShark não retorna plataforma, gênero nem ano de lançamento, então esses campos permanecem preenchidos manualmente pelo usuário no formulário.)*
+
+**Tratamento de Exceções e Erros da API:**
+
+* **Sem exigência de chave de API:** A CheapShark API não requer autenticação (`api_key`), eliminando falhas `401 Unauthorized` por chave ausente ou expirada.
+* **Busca vazia (`EMPTY_QUERY`):** Exibe alerta de erro (`danger`) no container `#apiPublicaFeedback` solicitando que o usuário digite o nome de um jogo.
+* **Busca sem resultados (`[]` / `EMPTY_RESULTS`):** Exibe alerta de aviso (`warning`) informando que nenhum jogo foi encontrado para o termo pesquisado e mantém todos os campos do formulário liberados para cadastro manual.
+* **Resposta HTTP inválida (`HTTP_ERROR`) ou JSON inválido (`INVALID_JSON`):** Captura status fora da faixa `2xx` ou falha no `response.json()` e exibe alerta (`danger`) informando o código HTTP sem travar o formulário.
+* **Erro de Conexão/Rede (`NETWORK_ERROR`):** Captura falhas no `fetch` e exibe alerta (`danger`) orientando o usuário a verificar a conexão ou seguir com o cadastro manual sem interromper o fluxo da aplicação.
