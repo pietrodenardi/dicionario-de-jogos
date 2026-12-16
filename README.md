@@ -272,7 +272,7 @@ A integração possui tratamento de erros para problemas de conexão, respostas 
 - [x] **ID 16** - Utiliza Git e GitHub para versionamento do projeto, incluindo organização do repositório e arquivo .gitignore.
 - [x] **ID 17** - Mantém um README.md documentado e padronizado, contendo informações do projeto, instruções de execução e checklist.
 - [x] **ID 18** - Organiza os arquivos do projeto de forma modular, separando HTML, CSS, JavaScript, imagens, documentação e configurações.
-- [x] **ID 19** - Configura ESLint e Prettier para análise, identificação de possíveis erros e padronização do código.
+- [ ] **ID 19** - Configura ESLint e Prettier para análise, identificação de possíveis erros e padronização do código.
 
 #### RA4 - Aplicar bibliotecas de funções e componentes em JavaScript para aprimorar a interatividade de páginas web.
 
