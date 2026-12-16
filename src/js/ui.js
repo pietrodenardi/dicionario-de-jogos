@@ -86,9 +86,7 @@
     var html = '<div class="pl-rating-stars" aria-label="Nota ' + score + ' de 5 estrelas">';
     for (var i = 1; i <= 5; i++) {
       html +=
-        '<i class="bi ' +
-        (i <= score ? "bi-star-fill" : "bi-star") +
-        '" aria-hidden="true"></i>';
+        '<i class="bi ' + (i <= score ? "bi-star-fill" : "bi-star") + '" aria-hidden="true"></i>';
     }
     html += '<span class="small pl-text-muted ms-1">' + score.toFixed(1) + "</span></div>";
     return html;

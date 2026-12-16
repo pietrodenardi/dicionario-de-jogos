@@ -13,6 +13,76 @@
       "dataConclusao": "2023-01-25",
       "destaque": true,
       "id": "U6sz5Zb"
+    },
+    {
+      "id": "1",
+      "cheapsharkId": "144",
+      "menorPreco": "US$ 14.99",
+      "titulo": "Grand Theft Auto V",
+      "capaUrl": "assets/img/gta-v-800w.webp",
+      "plataformaId": "ps5",
+      "genero": "Ação / Mundo Aberto",
+      "anoLancamento": 2013,
+      "horasJogadas": 85,
+      "status": "Concluido",
+      "dataConclusao": "2026-08-20",
+      "destaque": false
+    },
+    {
+      "id": "2",
+      "cheapsharkId": "240900",
+      "menorPreco": "US$ 49.99",
+      "titulo": "God of War Ragnarök",
+      "capaUrl": "assets/img/gow-ragnarok-800w.webp",
+      "plataformaId": "ps5",
+      "genero": "Ação / Aventura",
+      "anoLancamento": 2022,
+      "horasJogadas": 12,
+      "status": "Jogando",
+      "dataConclusao": "",
+      "destaque": true
+    },
+    {
+      "id": "3",
+      "cheapsharkId": "206798",
+      "menorPreco": "US$ 29.99",
+      "titulo": "Cyberpunk 2077",
+      "capaUrl": "assets/img/cyberpunk-2077-800w.webp",
+      "plataformaId": "pc",
+      "genero": "RPG / Ficção Científica",
+      "anoLancamento": 2020,
+      "horasJogadas": 34,
+      "status": "Jogando",
+      "dataConclusao": "",
+      "destaque": true
+    },
+    {
+      "id": "4",
+      "cheapsharkId": "166451",
+      "menorPreco": "US$ 7.49",
+      "titulo": "Hollow Knight",
+      "capaUrl": "assets/img/hollow-knight-800w.webp",
+      "plataformaId": "switch",
+      "genero": "Metroidvania / Indie",
+      "anoLancamento": 2017,
+      "horasJogadas": 0,
+      "status": "Backlog",
+      "dataConclusao": "",
+      "destaque": true
+    },
+    {
+      "id": "5",
+      "cheapsharkId": "234263",
+      "menorPreco": "US$ 29.99",
+      "titulo": "Forza Horizon 5",
+      "capaUrl": "assets/img/forza-horizon-5-800w.webp",
+      "plataformaId": "xbox-series",
+      "genero": "Corrida / Mundo Aberto",
+      "anoLancamento": 2021,
+      "horasJogadas": 0,
+      "status": "Desejos",
+      "dataConclusao": "",
+      "destaque": false
     }
   ],
   "avaliacoes": [
@@ -23,6 +93,22 @@
       "dataCriacao": "2026-12-16",
       "recomenda": true,
       "id": 1
+    },
+    {
+      "id": 2,
+      "jogoId": "1",
+      "nota": 5,
+      "reviewTexto": "Uma obra-prima do mundo aberto. A história intercala muito bem entre os 3 protagonistas.",
+      "dataCriacao": "2026-08-20",
+      "recomenda": true
+    },
+    {
+      "id": 3,
+      "jogoId": "3",
+      "nota": 4,
+      "reviewTexto": "Ambientação futurista impressionante em Night City e ótimas missões secundárias.",
+      "dataCriacao": "2026-10-10",
+      "recomenda": true
     }
   ],
   "plataformas": [

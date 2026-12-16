@@ -20,10 +20,10 @@
   }
 
   function getApiBaseUrl() {
-    var customUrl = "";
+    var customUrl;
     try {
       customUrl = (global.localStorage.getItem(STORAGE_API_URL_KEY) || "").trim();
-    } catch (err) {
+    } catch {
       customUrl = "";
     }
 

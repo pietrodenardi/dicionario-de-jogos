@@ -31,7 +31,7 @@
     var response;
     try {
       response = await global.fetch(endpoint);
-    } catch (networkErr) {
+    } catch {
       var netErr = new Error(
         "Falha de conexão com a CheapShark API. Verifique sua internet ou utilize o cadastro manual."
       );
@@ -53,8 +53,10 @@
     var payload;
     try {
       payload = await response.json();
-    } catch (parseErr) {
-      var invalidJsonErr = new Error("Não foi possível interpretar os dados retornados pela CheapShark.");
+    } catch {
+      var invalidJsonErr = new Error(
+        "Não foi possível interpretar os dados retornados pela CheapShark."
+      );
       invalidJsonErr.code = "INVALID_JSON";
       throw invalidJsonErr;
     }
@@ -63,7 +65,9 @@
 
     if (results.length === 0) {
       var notFoundErr = new Error(
-        'Nenhum jogo encontrado para "' + cleanQuery + '" na CheapShark. Você pode cadastrar manualmente.'
+        'Nenhum jogo encontrado para "' +
+          cleanQuery +
+          '" na CheapShark. Você pode cadastrar manualmente.'
       );
       notFoundErr.code = "EMPTY_RESULTS";
       throw notFoundErr;

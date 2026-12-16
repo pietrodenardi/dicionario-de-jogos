@@ -35,11 +35,7 @@
     var month = Number(parts[1]) - 1;
     var day = Number(parts[2]);
     var parsed = new Date(year, month, day);
-    return (
-      parsed.getFullYear() === year &&
-      parsed.getMonth() === month &&
-      parsed.getDate() === day
-    );
+    return parsed.getFullYear() === year && parsed.getMonth() === month && parsed.getDate() === day;
   }
 
   /**
@@ -53,7 +49,8 @@
     inputEl.classList.remove("is-valid", "is-invalid");
     inputEl.classList.add(isValid ? "is-valid" : "is-invalid");
 
-    var container = inputEl.closest(".col-12, .col-md-6, .col-sm-4, .col-sm-6") || inputEl.parentElement;
+    var container =
+      inputEl.closest(".col-12, .col-md-6, .col-sm-4, .col-sm-6") || inputEl.parentElement;
     if (container) {
       var feedbackEl = container.querySelector(".invalid-feedback");
       if (feedbackEl && !isValid && errorMessage) {

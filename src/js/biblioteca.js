@@ -33,7 +33,7 @@
       return acc + (Number(j.horasJogadas) || 0);
     }, 0);
 
-    var media = "—";
+    var media;
     if (avaliacoes.length > 0) {
       var somaNotas = avaliacoes.reduce(function (acc, a) {
         return acc + (Number(a.nota) || 0);
@@ -76,7 +76,12 @@
         "</span>" +
         "</div>" +
         '<div class="pl-thumb-frame mb-3">' +
-        UI.renderCoverMarkup(focus.capaUrl, "Capa de " + focus.titulo, "(max-width: 991.98px) 90vw, 320px", false) +
+        UI.renderCoverMarkup(
+          focus.capaUrl,
+          "Capa de " + focus.titulo,
+          "(max-width: 991.98px) 90vw, 320px",
+          false
+        ) +
         "</div>" +
         '<h2 class="h6 mb-1">' +
         UI.escapeHtml(focus.titulo) +
@@ -106,8 +111,10 @@
       jogo.status === "Desejos"
         ? '<i class="bi bi-bookmark-heart me-1" aria-hidden="true"></i>Wishlist'
         : jogo.status === "Backlog" && Number(jogo.horasJogadas) === 0
-        ? '<i class="bi bi-hourglass-split me-1" aria-hidden="true"></i>Na fila'
-        : '<i class="bi bi-clock me-1" aria-hidden="true"></i>' + (Number(jogo.horasJogadas) || 0) + "h jogadas";
+          ? '<i class="bi bi-hourglass-split me-1" aria-hidden="true"></i>Na fila'
+          : '<i class="bi bi-clock me-1" aria-hidden="true"></i>' +
+            (Number(jogo.horasJogadas) || 0) +
+            "h jogadas";
 
     var starsHtml = "";
     if (!isCompact && latestReview) {
@@ -190,7 +197,9 @@
 
   function getFilteredAndSortedGames() {
     var prefs = Storage.getPreferences();
-    var term = String(prefs.busca || "").toLowerCase().trim();
+    var term = String(prefs.busca || "")
+      .toLowerCase()
+      .trim();
     var platform = String(prefs.plataforma || "todas");
     var status = String(prefs.status || "todos");
     var sort = String(prefs.ordenacao || "recentes");
@@ -254,9 +263,9 @@
     );
 
     $("#ordenacaoMenu .dropdown-item").removeClass("active");
-    $('#ordenacaoMenu .dropdown-item[data-sort="' + (prefs.ordenacao || "recentes") + '"]').addClass(
-      "active"
-    );
+    $(
+      '#ordenacaoMenu .dropdown-item[data-sort="' + (prefs.ordenacao || "recentes") + '"]'
+    ).addClass("active");
   }
 
   function openGameDetailsModal(jogoId) {
@@ -275,7 +284,12 @@
 
     $("#modalDetalhesJogoLabel").text(jogo.titulo);
     $("#modalJogoCover").html(
-      UI.renderCoverMarkup(jogo.capaUrl, "Capa de " + jogo.titulo, "(max-width: 767.98px) 90vw, 300px", false)
+      UI.renderCoverMarkup(
+        jogo.capaUrl,
+        "Capa de " + jogo.titulo,
+        "(max-width: 767.98px) 90vw, 300px",
+        false
+      )
     );
     $("#modalJogoBadges").html(
       '<span class="pl-status-badge ' +
@@ -292,8 +306,12 @@
         UI.escapeHtml(jogo.genero) +
         " • <strong>Lançamento:</strong> " +
         UI.escapeHtml(jogo.anoLancamento) +
-        (jogo.cheapsharkId ? " • <strong>CheapShark ID:</strong> " + UI.escapeHtml(jogo.cheapsharkId) : "") +
-        (jogo.menorPreco ? " • <strong>Menor preço:</strong> " + UI.escapeHtml(jogo.menorPreco) : "")
+        (jogo.cheapsharkId
+          ? " • <strong>CheapShark ID:</strong> " + UI.escapeHtml(jogo.cheapsharkId)
+          : "") +
+        (jogo.menorPreco
+          ? " • <strong>Menor preço:</strong> " + UI.escapeHtml(jogo.menorPreco)
+          : "")
     );
     $("#modalJogoReview").html(
       latestReview
@@ -307,7 +325,10 @@
 
     $("#modalQuickStatus").val(jogo.status);
     $("#modalQuickHoras").val(Number(jogo.horasJogadas) || 0);
-    $("#modalBtnEditarCompleto").attr("href", "cadastro.html?editId=" + encodeURIComponent(jogo.id));
+    $("#modalBtnEditarCompleto").attr(
+      "href",
+      "cadastro.html?editId=" + encodeURIComponent(jogo.id)
+    );
     $("#modalConfirmDeleteBox").hide();
     $("#modalFeedback").empty();
 
@@ -350,11 +371,7 @@
   async function loadDashboardData() {
     $("#apiStatusBanner").empty();
     try {
-      var results = await Promise.all([
-        Api.getJogos(),
-        Api.getPlataformas(),
-        Api.getAvaliacoes(),
-      ]);
+      var results = await Promise.all([Api.getJogos(), Api.getPlataformas(), Api.getAvaliacoes()]);
 
       state.jogos = Array.isArray(results[0]) ? results[0] : [];
       var plataformas = Array.isArray(results[1]) ? results[1] : [];
@@ -365,7 +382,11 @@
       plataformas.forEach(function (plat) {
         state.plataformasMap[plat.id] = plat;
         optionsHtml +=
-          '<option value="' + UI.escapeHtml(plat.id) + '">' + UI.escapeHtml(plat.nome) + "</option>";
+          '<option value="' +
+          UI.escapeHtml(plat.id) +
+          '">' +
+          UI.escapeHtml(plat.nome) +
+          "</option>";
       });
       $("#filtroPlataforma").html(optionsHtml);
 
@@ -448,7 +469,11 @@
       var newStatus = $("#modalQuickStatus").val();
       var newHoras = Number($("#modalQuickHoras").val());
       if (Number.isNaN(newHoras) || newHoras < 0 || newHoras > 9999) {
-        UI.showFeedback($("#modalFeedback"), "danger", "Informe um número válido de horas (0 a 9999).");
+        UI.showFeedback(
+          $("#modalFeedback"),
+          "danger",
+          "Informe um número válido de horas (0 a 9999)."
+        );
         return;
       }
 

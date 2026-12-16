@@ -12,6 +12,9 @@
     "sync:vendor": "node scripts/sync-vendor.js",
     "build": "npm run build:css && npm run sync:vendor",
     "api": "json-server --watch db.json --port 3000",
+    "lint": "eslint src/js scripts eslint.config.mjs",
+    "format:check": "prettier --check \"src/js/**/*.js\" \"scripts/**/*.js\" eslint.config.mjs",
+    "format": "prettier --write \"src/js/**/*.js\" \"scripts/**/*.js\" eslint.config.mjs",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "repository": {
@@ -33,7 +36,11 @@
     "jquery-mask-plugin": "^1.14.16"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0",
     "json-server": "^0.17.4",
+    "prettier": "^3.10.3",
     "sass": "^1.108.2"
   }
 }

@@ -14,7 +14,7 @@
     try {
       var raw = storage.getItem(key);
       return raw ? JSON.parse(raw) : fallback;
-    } catch (err) {
+    } catch {
       return fallback;
     }
   }
@@ -23,7 +23,7 @@
     try {
       storage.setItem(key, JSON.stringify(value));
       return true;
-    } catch (err) {
+    } catch {
       return false;
     }
   }
@@ -40,7 +40,7 @@
   function clearSession() {
     try {
       global.sessionStorage.removeItem(SESSION_KEY);
-    } catch (err) {
+    } catch {
       // Ignora erro caso storage esteja bloqueado
     }
   }
@@ -70,7 +70,7 @@
       } else {
         global.localStorage.removeItem(REMEMBER_EMAIL_KEY);
       }
-    } catch (err) {
+    } catch {
       // Ignora erro
     }
   }
@@ -78,20 +78,22 @@
   function getRememberedEmail() {
     try {
       return global.localStorage.getItem(REMEMBER_EMAIL_KEY) || "";
-    } catch (err) {
+    } catch {
       return "";
     }
   }
 
   function saveCustomApiUrl(url) {
     try {
-      var clean = String(url || "").trim().replace(/\/+$/, "");
+      var clean = String(url || "")
+        .trim()
+        .replace(/\/+$/, "");
       if (clean) {
         global.localStorage.setItem(global.PurpleListConfig.STORAGE_API_URL_KEY, clean);
       } else {
         global.localStorage.removeItem(global.PurpleListConfig.STORAGE_API_URL_KEY);
       }
-    } catch (err) {
+    } catch {
       // Ignora erro
     }
   }

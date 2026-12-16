@@ -48,7 +48,12 @@
           '<div class="pl-review-layout">' +
           '<div class="pl-review-layout__cover">' +
           '<div class="pl-thumb-frame">' +
-          UI.renderCoverMarkup(jogo.capaUrl, "Capa de " + jogo.titulo, "(max-width: 767.98px) 90vw, 240px", idx > 0) +
+          UI.renderCoverMarkup(
+            jogo.capaUrl,
+            "Capa de " + jogo.titulo,
+            "(max-width: 767.98px) 90vw, 240px",
+            idx > 0
+          ) +
           "</div>" +
           "</div>" +
           '<div class="pl-review-layout__body">' +
@@ -106,7 +111,12 @@
           '<div class="pl-review-layout">' +
           '<div class="pl-review-layout__cover">' +
           '<div class="pl-thumb-frame">' +
-          UI.renderCoverMarkup(jogo.capaUrl, "Capa de " + jogo.titulo, "(max-width: 767.98px) 90vw, 220px", true) +
+          UI.renderCoverMarkup(
+            jogo.capaUrl,
+            "Capa de " + jogo.titulo,
+            "(max-width: 767.98px) 90vw, 220px",
+            true
+          ) +
           "</div>" +
           "</div>" +
           '<div class="pl-review-layout__body">' +
@@ -194,19 +204,11 @@
 
     var texto = textoEl.value.trim();
     var textoOk = texto.length >= 10 && texto.length <= 500;
-    Validation.setFieldValidity(
-      textoEl,
-      textoOk,
-      "Escreva uma análise entre 10 e 500 caracteres."
-    );
+    Validation.setFieldValidity(textoEl, textoOk, "Escreva uma análise entre 10 e 500 caracteres.");
     allValid = allValid && textoOk;
 
     var dataOk = Validation.isValidIsoDate(dataEl.value.trim());
-    Validation.setFieldValidity(
-      dataEl,
-      dataOk,
-      "Informe uma data válida no formato YYYY-MM-DD."
-    );
+    Validation.setFieldValidity(dataEl, dataOk, "Informe uma data válida no formato YYYY-MM-DD.");
     allValid = allValid && dataOk;
 
     formEl.classList.add("was-validated");
@@ -248,11 +250,7 @@
         $("#reviewTexto").val("");
         Validation.clearFieldStates(this);
         await loadReviewsPageData();
-        UI.showFeedback(
-          $("#avaliacoesFeedback"),
-          "success",
-          "Avaliação publicada com sucesso!"
-        );
+        UI.showFeedback($("#avaliacoesFeedback"), "success", "Avaliação publicada com sucesso!");
       } catch (err) {
         UI.showFeedback($("#avaliacoesFeedback"), "danger", err.message);
       }

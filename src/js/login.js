@@ -42,7 +42,11 @@
     var senhaEl = document.getElementById("loginSenha");
 
     var emailOk = Validation.REGEX.email.test(emailEl.value.trim());
-    Validation.setFieldValidity(emailEl, emailOk, "Informe um e-mail válido (ex.: nome@dominio.com).");
+    Validation.setFieldValidity(
+      emailEl,
+      emailOk,
+      "Informe um e-mail válido (ex.: nome@dominio.com)."
+    );
 
     var senhaOk = Validation.REGEX.password.test(senhaEl.value);
     Validation.setFieldValidity(

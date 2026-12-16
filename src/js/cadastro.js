@@ -63,7 +63,12 @@
       .attr("class", "pl-status-badge " + statusMeta.css)
       .text(statusMeta.label);
     $("#previewMediaContainer").html(
-      UI.renderCoverMarkup(capaUrl, "Pré-visualização de " + titulo, "(max-width: 991.98px) 90vw, 420px", false)
+      UI.renderCoverMarkup(
+        capaUrl,
+        "Pré-visualização de " + titulo,
+        "(max-width: 991.98px) 90vw, 420px",
+        false
+      )
     );
   }
 
@@ -82,7 +87,7 @@
           ")</option>";
       });
       $("#plataformaJogo").html(options);
-    } catch (err) {
+    } catch {
       // Mantém as opções HTML padrão se o JSON Server estiver desligado
     }
 
@@ -93,7 +98,9 @@
       try {
         var jogo = await Api.getJogoById(editModeId);
         $("#tituloPaginaCadastro").text("Editar Jogo");
-        $("#btnSalvarJogo").html('<i class="bi bi-check2-circle me-1" aria-hidden="true"></i>Atualizar Jogo');
+        $("#btnSalvarJogo").html(
+          '<i class="bi bi-check2-circle me-1" aria-hidden="true"></i>Atualizar Jogo'
+        );
         $("#cheapsharkIdJogo").val(jogo.cheapsharkId || "");
         $("#precoReferenciaJogo").val(jogo.menorPreco || "");
         $("#tituloJogo").val(jogo.titulo || "");
@@ -105,7 +112,7 @@
         $("#capaUrlJogo").val(jogo.capaUrl || "");
         $('input[name="status"][value="' + jogo.status + '"]').prop("checked", true);
         $("#destaquePerfil").prop("checked", Boolean(jogo.destaque));
-      } catch (err) {
+      } catch {
         UI.showFeedback(
           $("#cadastroFeedback"),
           "warning",
@@ -265,7 +272,10 @@
       $("#tituloJogo").val(selected.titulo);
       $("#capaUrlJogo").val(selected.capaUrl);
 
-      $(".btn-usar-api").removeClass("btn-primary").addClass("btn-outline-light").text("Usar dados");
+      $(".btn-usar-api")
+        .removeClass("btn-primary")
+        .addClass("btn-outline-light")
+        .text("Usar dados");
       $(this).removeClass("btn-outline-light").addClass("btn-primary").text("Selecionado");
 
       Validation.clearFieldStates(document.getElementById("formCadastroJogo"));
@@ -274,7 +284,11 @@
       UI.showFeedback(
         $("#apiPublicaFeedback"),
         "success",
-        'Título e capa de "' + selected.titulo + '" (' + selected.menorPreco + ") preenchidos no formulário! Complete plataforma, gênero e ano."
+        'Título e capa de "' +
+          selected.titulo +
+          '" (' +
+          selected.menorPreco +
+          ") preenchidos no formulário! Complete plataforma, gênero e ano."
       );
     });
 
@@ -319,7 +333,8 @@
 
       try {
         if (editModeId) {
-          await Api.updateJogo(editModeId, payload);
+          // PUT /jogos/:id realiza a atualização completa do registro editado
+          await Api.replaceJogo(editModeId, payload);
           UI.showFeedback(
             $("#cadastroFeedback"),
             "success",

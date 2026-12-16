@@ -28,7 +28,7 @@
     var response;
     try {
       response = await global.fetch(url, fetchOptions);
-    } catch (networkErr) {
+    } catch {
       var offlineError = new Error(
         "Não foi possível conectar ao JSON Server (" +
           baseUrl +
@@ -72,7 +72,7 @@
     return request("/avaliacoes");
   }
 
-  // --- Escritas e Remoções (POST / PATCH / DELETE) — ID 22 ---
+  // --- Escritas e Remoções (POST / PUT / PATCH / DELETE) — ID 22 ---
   function createJogo(jogoData) {
     return request("/jogos", {
       method: "POST",
@@ -80,6 +80,15 @@
     });
   }
 
+  // Atualização completa de um registro (PUT /jogos/:id)
+  function replaceJogo(id, fullJogoData) {
+    return request("/jogos/" + encodeURIComponent(id), {
+      method: "PUT",
+      body: JSON.stringify(fullJogoData),
+    });
+  }
+
+  // Atualização parcial de um registro (PATCH /jogos/:id)
   function updateJogo(id, partialData) {
     return request("/jogos/" + encodeURIComponent(id), {
       method: "PATCH",
@@ -106,6 +115,7 @@
     getPlataformas: getPlataformas,
     getAvaliacoes: getAvaliacoes,
     createJogo: createJogo,
+    replaceJogo: replaceJogo,
     updateJogo: updateJogo,
     deleteJogo: deleteJogo,
     createAvaliacao: createAvaliacao,
